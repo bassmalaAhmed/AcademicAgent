@@ -1,0 +1,118 @@
+
+openapi: 3.0.3
+
+info:
+  title: Academic Agent API
+  version: 1.0.0
+  description: Mock API for University Management System
+
+servers:
+  - url: http://localhost:5000
+
+paths:
+  /api/students:
+    get:
+      summary: Get all students
+      responses:
+        "200":
+          description: List of students
+
+    post:
+      summary: Add a new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+      responses:
+        "201":
+          description: Student created
+
+  /api/students/{id}:
+    get:
+      summary: Get student by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student found
+        "404":
+          description: Student not found
+
+  /api/courses:
+    get:
+      summary: Get all courses
+      responses:
+        "200":
+          description: List of courses
+
+  /api/courses/{id}:
+    get:
+      summary: Get course by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Course found
+        "404":
+          description: Course not found
+
+  /api/enrollments:
+    get:
+      summary: Get all enrollments
+      responses:
+        "200":
+          description: List of enrollments
+
+    post:
+      summary: Create an enrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Enrollment"
+      responses:
+        "200":
+          description: Enrollment created
+        "400":
+          description: Invalid student or course
+        "409":
+          description: Already enrolled
+
+components:
+  schemas:
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        department:
+          type: string
+        level:
+          type: integer
+
+    Enrollment:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        courseId:
+          type: integer
+        status:
+          type: string
